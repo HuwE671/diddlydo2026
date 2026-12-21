@@ -21,12 +21,13 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--deep);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:540px;margin:0 auto;padding:0 16px 48px}
-.hero{position:relative;height:210px;background:url('/images/jaipur-courtyard.webp') 62% 30%/cover;margin:0 -16px}
-.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,12,35,.25) 0%,rgba(107,18,51,.1) 45%,var(--deep) 100%)}
-.id{position:relative;text-align:center;margin-top:-74px;z-index:2}
-.logo{width:116px;height:116px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);background:var(--cream)}
-h1{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:40px;line-height:1.1;margin-top:10px}
-.tag{font-size:15px;line-height:1.5;opacity:.88;max-width:400px;margin:8px auto 0}
+.id{text-align:center;padding:40px 0 4px}
+.logo{width:112px;height:112px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);background:var(--cream);display:block;margin:0 auto 18px}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.rule{display:flex;align-items:center;gap:12px;max-width:220px;margin:14px auto 0;color:var(--gold2);font-size:12px}
+.rule:before,.rule:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.6)}
+h1{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:56px;line-height:1.05;margin-top:12px}
+.tag{font-size:15px;line-height:1.55;opacity:.88;max-width:400px;margin:14px auto 0}
 .social{display:flex;justify-content:center;gap:12px;margin:18px 0 6px}
 .social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(226,184,102,.6);display:flex;align-items:center;justify-content:center;transition:background .2s}
 .social a:hover,.social a:focus-visible{background:rgba(226,184,102,.15)}
@@ -39,32 +40,27 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
 .btn.gold{background:var(--gold);border-color:var(--gold2)}
 .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(226,184,102,.55)}
 .btn.ghost .arr{color:var(--gold2)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cat{background:var(--cream);color:var(--ink);border:1px solid var(--gold);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;background:var(--cream);color:var(--ink);border:1px solid var(--gold);transition:transform .15s,box-shadow .15s}
 .cat:hover,.cat:focus-visible{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.cat .im{aspect-ratio:1/1;background:var(--sand) center/cover no-repeat}
-.cat .tx{padding:10px 12px 12px}
-.cat b{display:block;font-family:'Bodoni Moda',serif;font-weight:500;font-size:16px;line-height:1.2}
-.cat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon)}
-.cat.wide{grid-column:1/-1;flex-direction:row}
-.cat.wide .im{width:42%;aspect-ratio:auto;min-height:130px}
-.cat.wide .tx{display:flex;flex-direction:column;justify-content:center;padding:14px 16px}
-.cat.wide b{font-size:20px}
+.cat b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:19px;line-height:1.2}
+.cat span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--maroon);white-space:nowrap}
+.cat.sale{background:var(--maroon);color:var(--cream);border-color:var(--gold2)}
+.cat.sale span{color:var(--gold2)}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .list .btn{margin:0;font-size:15px;padding:14px 16px}
 .foot{text-align:center;margin-top:36px;font-size:13px;opacity:.75;line-height:1.7}
 .foot a{text-decoration:underline;text-underline-offset:3px}
-.skel .im{animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero" role="img" aria-label="A Jaipur courtyard"></div>
   <div class="id">
-    <img class="logo" src="/images/logo-badge.webp" alt="Diddly Do logo" width="116" height="116">
+    <img class="logo" src="/images/logo-badge.webp" alt="Diddly Do logo" width="112" height="112">
+    <p class="kicker">Designed in the UK</p>
     <h1>Diddly Do</h1>
+    <div class="rule" aria-hidden="true"><span>✦</span></div>
     <p class="tag">Luxury nightwear and reversible Kantha jackets. Small batch, hand-picked fabrics from Jaipur, exclusive hand screen-printed designs.</p>
     <nav class="social" aria-label="Diddly Do on social media">
       <a href="https://www.instagram.com/diddly_do_/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8a3.1 3.1 0 100-6.2 3.1 3.1 0 000 6.2zm5.1-9.4a1.15 1.15 0 110 2.3 1.15 1.15 0 010-2.3z"/></svg></a>
@@ -78,7 +74,7 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
   <a class="btn" href="/">Visit our website <span class="arr">→</span></a>
 
   <h2>Shop by collection</h2>
-  <div class="grid" id="cats"></div>
+  <div class="cats" id="cats"></div>
 
   <h2>More from Diddly Do</h2>
   <div class="list">
@@ -97,7 +93,7 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
 (function(){
   var API = 'https://diddlydo.co.uk/wp-json/wc/store/v1';
   var UTM = 'utm_source=linkinbio&utm_medium=social&utm_campaign=links_page';
-  var FALLBACK = [{"slug": "100-cotton", "name": "100 % cotton nighties", "count": 1, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2023/07/Screenshot_20230711_190737.jpg?resize=324%2C324&ssl=1"}, {"slug": "bedding", "name": "Bedding", "count": 1, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/08/20240821_154202-scaled.jpg?resize=324%2C324&ssl=1"}, {"slug": "cotton-robes", "name": "Cotton robes", "count": 18, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/06/Screenshot_20240624_160752.jpg?resize=324%2C324&ssl=1"}, {"slug": "dresses", "name": "Dress", "count": 13, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/09/Screenshot_20260917-083051_ChatGPT.jpg?resize=324%2C324&ssl=1"}, {"slug": "hand-drawn-designs-in-the-uk-exclusive-to-diddly-do", "name": "Hand drawn designs in the UK exclusive to Diddly do", "count": 47, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/03/file_00000000569081f4b25ca9a4fc88095d-1.png?resize=324%2C324&ssl=1"}, {"slug": "hand-screen-printed-designs-exclusive-to-diddly-do", "name": "Hand screen printed designs exclusive to Diddly do", "count": 29, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/08/file_00000000be5c81f4aec2d54969997834.png?resize=324%2C324&ssl=1"}, {"slug": "mens-nightwear", "name": "New men’s nightwear collection", "count": 10, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/08/20240826_110815.jpg?resize=324%2C324&ssl=1"}, {"slug": "pyjama-and-robe-sets", "name": "Pyjama and robe sets", "count": 19, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/09/file_00000000370881f49291cc67ea6eed63-1.png?resize=324%2C324&ssl=1"}, {"slug": "pyjamas", "name": "Pyjamas", "count": 18, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2023/07/Screenshot_20230708_094305.jpg?resize=324%2C324&ssl=1"}, {"slug": "reversible-kantha-jackets", "name": "Reversible Kantha Jackets", "count": 3, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2022/03/png_20220314_174005_0000.png?resize=324%2C324&ssl=1"}, {"slug": "sale", "name": "Sale", "count": 10, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2017/12/image-9-scaled.jpeg?resize=324%2C324&ssl=1"}, {"slug": "shawls", "name": "Shawls", "count": 5, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/10/Screenshot_20261023-131748_ChatGPT.jpg?resize=324%2C324&ssl=1"}, {"slug": "tote-bags", "name": "Tote bags", "count": 4, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/09/20240909_124122.jpg?resize=324%2C324&ssl=1"}, {"slug": "tote-bags-and-wash-bags-set", "name": "Tote bags and wash bags set", "count": 4, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/09/20240903_191454.jpg?resize=324%2C324&ssl=1"}, {"slug": "turkish-velvet-jackets", "name": "Turkish velvet jackets", "count": 4, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/10/Screenshot_20261023-150417_ChatGPT.jpg?resize=324%2C324&ssl=1"}, {"slug": "velvet-reversible-robes-jackets", "name": "Velvet Reversible Robes", "count": 2, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/08/20240826_111504.jpg?resize=324%2C324&ssl=1"}, {"slug": "wash-bags", "name": "Wash bags", "count": 13, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/09/20240903_191543.jpg?resize=324%2C324&ssl=1"}];
+  var FALLBACK = [{"slug": "100-cotton", "name": "100 % cotton nighties", "count": 1}, {"slug": "bedding", "name": "Bedding", "count": 1}, {"slug": "cotton-robes", "name": "Cotton robes", "count": 18}, {"slug": "dresses", "name": "Dress", "count": 13}, {"slug": "hand-drawn-designs-in-the-uk-exclusive-to-diddly-do", "name": "Hand drawn designs in the UK exclusive to Diddly do", "count": 47}, {"slug": "hand-screen-printed-designs-exclusive-to-diddly-do", "name": "Hand screen printed designs exclusive to Diddly do", "count": 29}, {"slug": "mens-nightwear", "name": "New men’s nightwear collection", "count": 10}, {"slug": "pyjama-and-robe-sets", "name": "Pyjama and robe sets", "count": 19}, {"slug": "pyjamas", "name": "Pyjamas", "count": 18}, {"slug": "reversible-kantha-jackets", "name": "Reversible Kantha Jackets", "count": 3}, {"slug": "sale", "name": "Sale", "count": 10}, {"slug": "shawls", "name": "Shawls", "count": 5}, {"slug": "tote-bags", "name": "Tote bags", "count": 4}, {"slug": "tote-bags-and-wash-bags-set", "name": "Tote bags and wash bags set", "count": 4}, {"slug": "turkish-velvet-jackets", "name": "Turkish velvet jackets", "count": 4}, {"slug": "velvet-reversible-robes-jackets", "name": "Velvet Reversible Robes", "count": 2}, {"slug": "wash-bags", "name": "Wash bags", "count": 13}];
   var SKIP = ['uncategorized','events-page','vouchers'];
   var FIRST = ['sale','hand-screen-printed-designs-exclusive-to-diddly-do','hand-drawn-designs-in-the-uk-exclusive-to-diddly-do'];
   var NAMES = {
@@ -116,13 +112,11 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
   function renderCats(list){
     var order = function(c){ var i=FIRST.indexOf(c.slug); return i<0?99:i; };
     list = list.slice().sort(function(a,b){ return order(a)-order(b) || b.count-a.count; });
-    var html = list.map(function(c,i){
+    var html = list.map(function(c){
       var name = NAMES[c.slug] || c.name;
-      var wide = c.slug==='sale' ? ' wide' : '';
-      var label = c.slug==='sale' ? 'On sale now' : (c.count + (c.count===1?' piece':' pieces'));
-      return '<a class="cat'+wide+'" href="/collections/'+encodeURIComponent(c.slug)+'">'+
-        '<div class="im" style="background-image:url(\''+(c.img||'/images/jaipur-courtyard.webp').replace(/'/g,'%27')+'\')" role="img" aria-label="'+esc(name)+'"></div>'+
-        '<div class="tx"><b>'+esc(name)+'</b><span>'+label+'</span></div></a>';
+      var sale = c.slug==='sale';
+      var label = sale ? 'On sale now \u2192' : (c.count + (c.count===1?' piece':' pieces') + ' \u2192');
+      return '<a class="cat'+(sale?' sale':'')+'" href="/collections/'+encodeURIComponent(c.slug)+'"><b>'+esc(name)+'</b><span>'+label+'</span></a>';
     }).join('');
     var box = document.getElementById('cats'); box.innerHTML = html;
     box.querySelectorAll('a').forEach(withUtm);
@@ -147,9 +141,7 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
       var prods = res[0].filter(function(p){ return p.is_in_stock!==false && !p.is_on_backorder && p.is_purchasable!==false; });
       var cats = res[1].filter(function(c){ return SKIP.indexOf(c.slug)<0; }).map(function(c){
         var inCat = prods.filter(function(p){ return (p.categories||[]).some(function(x){ return x.slug===c.slug; }); });
-        var img = c.image && (c.image.thumbnail || c.image.src);
-        if(!img){ for(var i=0;i<inCat.length;i++){ if(inCat[i].images && inCat[i].images[0]){ img = inCat[i].images[0].thumbnail || inCat[i].images[0].src; break; } } }
-        return { slug:c.slug, name:decode(c.name), count:inCat.length, img:img };
+        return { slug:c.slug, name:decode(c.name), count:inCat.length };
       }).filter(function(c){ return c.count>0; });
       if (cats.length) renderCats(cats);
     })

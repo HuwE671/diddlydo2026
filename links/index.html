@@ -31,7 +31,6 @@ h1{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:4
 .social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(226,184,102,.6);display:flex;align-items:center;justify-content:center;transition:background .2s}
 .social a:hover,.social a:focus-visible{background:rgba(226,184,102,.15)}
 .social svg{width:20px;height:20px;fill:var(--gold2)}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
 h2{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);text-align:center;margin:34px 0 14px;display:flex;align-items:center;gap:12px}
 h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
 .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;margin-bottom:10px;background:var(--cream);color:var(--ink);font-size:16px;font-weight:400;letter-spacing:.02em;border:1px solid var(--gold);transition:transform .15s,box-shadow .15s}
@@ -40,15 +39,6 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
 .btn.gold{background:var(--gold);border-color:var(--gold2)}
 .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(226,184,102,.55)}
 .btn.ghost .arr{color:var(--gold2)}
-.offer{border:1px solid var(--gold);background:var(--deeper);padding:20px;margin-bottom:10px;position:relative}
-.offer:before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,151,62,.35);pointer-events:none}
-.offer h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:28px;line-height:1.15;margin:8px 0 6px}
-.offer h3 em{color:var(--gold2)}
-.offer p{font-size:15px;line-height:1.5;opacity:.9}
-.offer .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;position:relative}
-.code{font-family:'IBM Plex Mono',monospace;border:2px dashed var(--gold2);color:var(--gold2);background:none;padding:9px 16px;font-size:18px;letter-spacing:.18em;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
-.code small{font-size:10px;letter-spacing:.2em;opacity:.75;text-transform:uppercase}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);padding:10px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cat{background:var(--cream);color:var(--ink);border:1px solid var(--gold);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .cat:hover,.cat:focus-visible{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
@@ -83,8 +73,6 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
     </nav>
   </div>
 
-  <div id="offers"></div>
-
   <h2>Shop</h2>
   <a class="btn gold" href="/collections">Shop the full collection <span class="arr">→</span></a>
   <a class="btn" href="/">Visit our website <span class="arr">→</span></a>
@@ -109,7 +97,6 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
 (function(){
   var API = 'https://diddlydo.co.uk/wp-json/wc/store/v1';
   var UTM = 'utm_source=linkinbio&utm_medium=social&utm_campaign=links_page';
-  var OFFER_CODE = 'DIDDLY20', OFFER_START = Date.UTC(2027,0,11), OFFER_END = Date.UTC(2027,1,1);
   var FALLBACK = [{"slug": "100-cotton", "name": "100 % cotton nighties", "count": 1, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2023/07/Screenshot_20230711_190737.jpg?resize=324%2C324&ssl=1"}, {"slug": "bedding", "name": "Bedding", "count": 1, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/08/20240821_154202-scaled.jpg?resize=324%2C324&ssl=1"}, {"slug": "cotton-robes", "name": "Cotton robes", "count": 18, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/06/Screenshot_20240624_160752.jpg?resize=324%2C324&ssl=1"}, {"slug": "dresses", "name": "Dress", "count": 13, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/09/Screenshot_20260917-083051_ChatGPT.jpg?resize=324%2C324&ssl=1"}, {"slug": "hand-drawn-designs-in-the-uk-exclusive-to-diddly-do", "name": "Hand drawn designs in the UK exclusive to Diddly do", "count": 47, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/03/file_00000000569081f4b25ca9a4fc88095d-1.png?resize=324%2C324&ssl=1"}, {"slug": "hand-screen-printed-designs-exclusive-to-diddly-do", "name": "Hand screen printed designs exclusive to Diddly do", "count": 29, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/08/file_00000000be5c81f4aec2d54969997834.png?resize=324%2C324&ssl=1"}, {"slug": "mens-nightwear", "name": "New men’s nightwear collection", "count": 10, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/08/20240826_110815.jpg?resize=324%2C324&ssl=1"}, {"slug": "pyjama-and-robe-sets", "name": "Pyjama and robe sets", "count": 19, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/09/file_00000000370881f49291cc67ea6eed63-1.png?resize=324%2C324&ssl=1"}, {"slug": "pyjamas", "name": "Pyjamas", "count": 18, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2023/07/Screenshot_20230708_094305.jpg?resize=324%2C324&ssl=1"}, {"slug": "reversible-kantha-jackets", "name": "Reversible Kantha Jackets", "count": 3, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2022/03/png_20220314_174005_0000.png?resize=324%2C324&ssl=1"}, {"slug": "sale", "name": "Sale", "count": 10, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2017/12/image-9-scaled.jpeg?resize=324%2C324&ssl=1"}, {"slug": "shawls", "name": "Shawls", "count": 5, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/10/Screenshot_20261023-131748_ChatGPT.jpg?resize=324%2C324&ssl=1"}, {"slug": "tote-bags", "name": "Tote bags", "count": 4, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/09/20240909_124122.jpg?resize=324%2C324&ssl=1"}, {"slug": "tote-bags-and-wash-bags-set", "name": "Tote bags and wash bags set", "count": 4, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/09/20240903_191454.jpg?resize=324%2C324&ssl=1"}, {"slug": "turkish-velvet-jackets", "name": "Turkish velvet jackets", "count": 4, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2026/10/Screenshot_20261023-150417_ChatGPT.jpg?resize=324%2C324&ssl=1"}, {"slug": "velvet-reversible-robes-jackets", "name": "Velvet Reversible Robes", "count": 2, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/08/20240826_111504.jpg?resize=324%2C324&ssl=1"}, {"slug": "wash-bags", "name": "Wash bags", "count": 13, "img": "https://i0.wp.com/diddlydo.co.uk/wp-content/uploads/2024/09/20240903_191543.jpg?resize=324%2C324&ssl=1"}];
   var SKIP = ['uncategorized','events-page','vouchers'];
   var FIRST = ['sale','hand-screen-printed-designs-exclusive-to-diddly-do','hand-drawn-designs-in-the-uk-exclusive-to-diddly-do'];
@@ -125,8 +112,6 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
   function withUtm(a){ var h=a.getAttribute('href'); if(h && h.indexOf('/')===0 || (h||'').indexOf('https://shop.diddlydo.co.uk')===0){ a.setAttribute('href', h + (h.indexOf('?')>-1?'&':'?') + UTM); } }
   function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
   function decode(s){ var t=document.createElement('textarea'); t.innerHTML=s||''; return t.value; }
-  function money(n){ n=Number(n||0); return '\u00A3'+(n%1===0?n:n.toFixed(2)); }
-  function preview(){ try{ return new URLSearchParams(location.search).get('ddpreview')||''; }catch(e){ return ''; } }
 
   function renderCats(list){
     var order = function(c){ var i=FIRST.indexOf(c.slug); return i<0?99:i; };
@@ -143,33 +128,6 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
     box.querySelectorAll('a').forEach(withUtm);
   }
 
-  function renderOffers(vouchers){
-    var now = Date.now(), p = preview(), out = '';
-    var live = p==='newyear' || (now>=OFFER_START && now<OFFER_END);
-    if (live) {
-      out += '<h2>New Year offer</h2><div class="offer"><span class="eyebrow">11 to 31 January \u00B7 Online only</span>'+
-        '<h3>Spend \u00A360, <em>get \u00A320 off</em></h3><p>Use this code at checkout on orders of \u00A360 or more.</p>'+
-        '<div class="row"><button class="code" type="button" data-code="'+OFFER_CODE+'">'+OFFER_CODE+' <small>Copy</small></button>'+
-        '<a class="pill" href="/collections">Shop now \u2192</a></div></div>';
-    }
-    if (vouchers.length) {
-      var val = function(v){ var m=/£\s*(\d+)/.exec(decode(v.name)); return m?Number(m[1]):0; };
-      vouchers = vouchers.slice().sort(function(x,y){ return val(y)-val(x); });
-      out += '<h2>Gift vouchers</h2>' + vouchers.map(function(v){
-        var m = /£\s*(\d+)/.exec(decode(v.name)); var val = m ? Number(m[1]) : null;
-        var price = Number(v.prices.price)/Math.pow(10, v.prices.currency_minor_unit||2);
-        return '<a class="btn" href="/product/'+encodeURIComponent(v.slug)+'">'+(val? money(val)+' gift voucher for '+money(price) : esc(decode(v.name)))+' <span class="arr">\u2192</span></a>';
-      }).join('');
-    }
-    var box = document.getElementById('offers'); box.innerHTML = out;
-    box.querySelectorAll('a').forEach(withUtm);
-    box.querySelectorAll('.code').forEach(function(b){
-      b.addEventListener('click', function(){
-        try { navigator.clipboard.writeText(b.dataset.code).then(function(){ b.querySelector('small').textContent='Copied'; setTimeout(function(){ b.querySelector('small').textContent='Copy'; },2000); }); } catch(e) {}
-      });
-    });
-  }
-
   function fetchAll(){
     var all = [];
     function page(n){
@@ -183,12 +141,10 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
 
   document.querySelectorAll('a[href^="/"]').forEach(withUtm);
   renderCats(FALLBACK);
-  renderOffers([]);
 
   Promise.all([fetchAll(), fetch(API+'/products/categories?per_page=100').then(function(r){ return r.json(); })])
     .then(function(res){
       var prods = res[0].filter(function(p){ return p.is_in_stock!==false && !p.is_on_backorder && p.is_purchasable!==false; });
-      var vouchers = prods.filter(function(p){ return /gift[\s-]*voucher/i.test(decode(p.name)+' '+p.slug); });
       var cats = res[1].filter(function(c){ return SKIP.indexOf(c.slug)<0; }).map(function(c){
         var inCat = prods.filter(function(p){ return (p.categories||[]).some(function(x){ return x.slug===c.slug; }); });
         var img = c.image && (c.image.thumbnail || c.image.src);
@@ -196,7 +152,6 @@ h2:before,h2:after{content:'';flex:1;height:1px;background:rgba(201,151,62,.45)}
         return { slug:c.slug, name:decode(c.name), count:inCat.length, img:img };
       }).filter(function(c){ return c.count>0; });
       if (cats.length) renderCats(cats);
-      renderOffers(vouchers);
     })
     .catch(function(e){ console.warn('Live data unavailable, showing saved links:', e); });
 })();
